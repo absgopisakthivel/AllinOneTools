@@ -1,15 +1,42 @@
 import { notFound } from "next/navigation";
 import Message from "@/components/Message";
+import CompressPDF from "@/components/CompressPDF";
 import { tools } from "@/data/tools";
 
-const find = async (params) => { const { slug } = await params; return tools.find((t) => t.id === slug); };
-export const generateStaticParams = () => tools.filter((t) => t.status !== "live").map((t) => ({ slug: t.id }));
+const find = async (params) => {
+  const { slug } = await params;
+
+  return tools.find((tool) => tool.id === slug);
+};
+
+export const generateStaticParams = () =>
+  tools.map((tool) => ({
+    slug: tool.id,
+  }));
+
 export async function generateMetadata({ params }) {
-  const t = await find(params);
-  return { title: t?.name, description: t?.description };
+  const tool = await find(params);
+
+  return {
+    title: tool?.name || "Tool Not Found",
+    description: tool?.description || "AllinOneTools",
+  };
 }
+
 export default async function ToolPage({ params }) {
-  const t = await find(params);
-  if (!t) notFound();
-  return <Message title={`${t.name} is coming soon`}>{t.description} This tool is not available yet.</Message>;
+  const tool = await find(params);
+
+  if (!tool) {
+    notFound();
+  }
+
+  if (tool.id === "compress-pdf") {
+    return <CompressPDF />;
+  }
+
+  return (
+    <Message title={`${tool.name} is coming soon`}>
+      {tool.description} This tool is not available yet.
+    </Message>
+  );
 }
