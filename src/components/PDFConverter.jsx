@@ -26,7 +26,25 @@ export default function PDFConverter() {
       if (preview) URL.revokeObjectURL(preview);
     };
   }, [preview]);
+  const getImageDimensions = async (file) => {
+  const image = await createImageBitmap(file);
 
+  const dimensions = {
+    width: image.width,
+    height: image.height
+  };
+
+  image.close();
+  return dimensions;
+};
+
+const formatFileSize = (bytes) => {
+  if (bytes < 1024) return bytes + " B";
+  if (bytes < 1024 * 1024)
+    return (bytes / 1024).toFixed(2) + " KB";
+
+  return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+};
   const addImages = async (files) => {
     setError("");
 
@@ -60,12 +78,17 @@ export default function PDFConverter() {
 
       existing.add(key);
 
-      newImages.push({
-        id: crypto.randomUUID(),
-        file,
-        url: URL.createObjectURL(file),
-        rotation: 0
-      });
+      const dimensions = await getImageDimensions(file);
+
+newImages.push({
+  id: crypto.randomUUID(),
+  file,
+  url: URL.createObjectURL(file),
+  rotation: 0,
+  width: dimensions.width,
+  height: dimensions.height,
+  size: file.size
+});
     }
 
     setImages(prev => [...prev, ...newImages]);
@@ -430,11 +453,21 @@ export default function PDFConverter() {
                   </div>
 
                   <p style={{
-                    fontSize: 12,
-                    overflowWrap: "anywhere"
-                  }}>
-                    {index + 1}. {img.file.name}
-                  </p>
+  fontSize: 12,
+  overflowWrap: "anywhere",
+  marginBottom: 6
+}}>
+  {index + 1}. {img.file.name}
+</p>
+
+<div style={{
+  fontSize: 11,
+  opacity: 0.7,
+  lineHeight: 1.7
+}}>
+  <p>Dimensions: {img.width} × {img.height} px</p>
+  <p>File Size: {formatFileSize(img.size)}</p>
+</div>
 
                   <div style={{
                     display: "flex",
