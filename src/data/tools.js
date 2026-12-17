@@ -1,5 +1,6 @@
 
-// Single source of truth. status: "coming-soon" | "live"
+// Single source of truth.
+// status: "coming-soon" | "live"
 
 const tool = (
   id,
@@ -35,16 +36,20 @@ export const tools = [
     "Compress PDF",
     "pdf",
     "Minimize2",
-    "Reduce PDF file size for easier sharing."
+    "Reduce PDF file size for easier sharing.",
+    "live"
   ),
 
-  tool(
-    "pdf-converter",
-    "PDF Converter",
-    "pdf",
-    "Files",
-    "Convert PDF files to different formats."
-  ),
+  {
+    ...tool(
+      "pdf-converter",
+      "PDF Converter",
+      "pdf",
+      "Files",
+      "Convert PDF files to different formats."
+    ),
+    status: "live",
+  },
 
   tool(
     "image-converter",
