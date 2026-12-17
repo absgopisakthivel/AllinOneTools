@@ -76,6 +76,7 @@ export const tools = [
     "Percentage Calculator",
     "calculator",
     "Percent",
-    "Calculate percentages quickly and easily."
+    "Calculate percentages quickly and easily.",
+        "live"
   ),
 ];
