@@ -52,6 +52,15 @@ export const tools = [
   },
 
   tool(
+    "redact-pdf",
+    "Redact PDF",
+    "pdf",
+    "EyeOff",
+    "Permanently remove sensitive text, names, emails, and confidential areas from PDFs.",
+    "live"
+  ),
+
+  tool(
     "image-converter",
     "Image Converter",
     "image",
