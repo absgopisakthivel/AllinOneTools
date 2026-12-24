@@ -194,7 +194,7 @@ export default function GrayscalePDFPage() {
       );
     } finally {
       if (pdf) {
-        await pdf.destroy().catch(() => {});
+        await pdf.loadingTask.destroy().catch(() => {});
       }
 
       setLoading(false);
