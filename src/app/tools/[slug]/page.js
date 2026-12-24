@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Message from "@/components/Message";
 import PDFConverter from "@/components/PDFConverter";
 import CompressPDF from "@/components/CompressPDF";
+import PageNumber from "@/components/PageNumber";
 import ImageConverter from "@/components/ImageConverter";
 import PDFSplitter from "@/components/PDFSplitter";
 import { tools } from "@/data/tools";
@@ -39,6 +40,10 @@ export default async function ToolPage({ params }) {
 
   if (tool.id === "compress-pdf") {
     return <CompressPDF />;
+  }
+
+  if (tool.id === "page-number") {
+    return <PageNumber />;
   }
 
   if (tool.id === "image-converter") {

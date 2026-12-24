@@ -49,6 +49,15 @@ export const tools = [
     "live"
   ),
 
+  tool(
+    "page-number",
+    "Add Page Numbers",
+    "pdf",
+    "Hash",
+    "Add customizable page numbers to PDF documents.",
+    "live"
+  ),
+
   {
     ...tool(
       "pdf-converter",
