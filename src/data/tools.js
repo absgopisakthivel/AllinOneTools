@@ -39,12 +39,22 @@ export const tools = [
     "Reduce PDF file size for easier sharing.",
     "live"
   ),
-    tool(
+
+  tool(
     "grayscale-pdf",
     "Grayscale PDF",
     "pdf",
     "Contrast",
     "Convert color PDF documents into black and white grayscale PDFs.",
+    "live"
+  ),
+
+  tool(
+    "page-number",
+    "Add Page Numbers",
+    "pdf",
+    "Hash",
+    "Add customizable page numbers to PDF documents.",
     "live"
   ),
 
@@ -60,11 +70,48 @@ export const tools = [
   },
 
   tool(
+    "pdf-splitter",
+    "PDF Splitter",
+    "pdf",
+    "Scissors",
+    "Split PDF files into individual pages or extract selected page ranges.",
+    "live"
+  ),
+
+  tool(
+    "compare-pdf",
+    "Compare PDF",
+    "pdf",
+    "FileDiff",
+    "Compare two PDF files side by side to highlight added, removed, and modified text.",
+    "live"
+  ),
+
+  tool(
+    "redact-pdf",
+    "Redact PDF",
+    "pdf",
+    "EyeOff",
+    "Permanently remove sensitive text, names, emails, and confidential areas from PDFs.",
+    "live"
+  ),
+
+  tool(
     "image-converter",
     "Image Converter",
     "image",
     "Images",
-    "Convert images between different formats."
+    "Convert PDF, Word, Excel and image files into JPG, PNG and WEBP formats.",
+    "live"
+  ),
+
+  tool(
+    "edit-pdf",
+    "PDF Editor",
+    "pdf",
+    "FileEdit",
+    "Edit PDF documents by adding text, highlights, drawings, and rotating pages.",
+    "live"
   ),
 
   tool(
@@ -90,6 +137,6 @@ export const tools = [
     "calculator",
     "Percent",
     "Calculate percentages quickly and easily.",
-        "live"
+    "live"
   ),
 ];
