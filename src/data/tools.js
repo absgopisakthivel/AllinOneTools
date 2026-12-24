@@ -39,12 +39,22 @@ export const tools = [
     "Reduce PDF file size for easier sharing.",
     "live"
   ),
-    tool(
+
+  tool(
     "grayscale-pdf",
     "Grayscale PDF",
     "pdf",
     "Contrast",
     "Convert color PDF documents into black and white grayscale PDFs.",
+    "live"
+  ),
+
+  tool(
+    "page-number",
+    "Add Page Numbers",
+    "pdf",
+    "Hash",
+    "Add customizable page numbers to PDF documents.",
     "live"
   ),
 
@@ -90,6 +100,6 @@ export const tools = [
     "calculator",
     "Percent",
     "Calculate percentages quickly and easily.",
-        "live"
+    "live"
   ),
 ];
