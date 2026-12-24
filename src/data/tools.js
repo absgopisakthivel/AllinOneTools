@@ -1,7 +1,4 @@
 
-// Single source of truth.
-// status: "coming-soon" | "live"
-
 const tool = (
   id,
   name,
@@ -70,11 +67,39 @@ export const tools = [
   },
 
   tool(
+    "pdf-splitter",
+    "PDF Splitter",
+    "pdf",
+    "Scissors",
+    "Split PDF files into individual pages or extract selected page ranges.",
+    "live"
+  ),
+
+  tool(
+    "compare-pdf",
+    "Compare PDF",
+    "pdf",
+    "FileDiff",
+    "Compare two PDF files side by side to highlight added, removed, and modified text.",
+    "live"
+  ),
+
+  tool(
     "image-converter",
     "Image Converter",
     "image",
     "Images",
-    "Convert images between different formats."
+    "Convert PDF, Word, Excel and image files into JPG, PNG and WEBP formats.",
+    "live"
+  ),
+
+  tool(
+    "edit-pdf",
+    "PDF Editor",
+    "pdf",
+    "FileEdit",
+    "Edit PDF documents by adding text, highlights, drawings, and rotating pages.",
+    "live"
   ),
 
   tool(

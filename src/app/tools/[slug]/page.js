@@ -4,6 +4,8 @@ import Message from "@/components/Message";
 import PDFConverter from "@/components/PDFConverter";
 import CompressPDF from "@/components/CompressPDF";
 import PageNumber from "@/components/PageNumber";
+import ImageConverter from "@/components/ImageConverter";
+import PDFSplitter from "@/components/PDFSplitter";
 import { tools } from "@/data/tools";
 
 const find = async (params) => {
@@ -42,6 +44,14 @@ export default async function ToolPage({ params }) {
 
   if (tool.id === "page-number") {
     return <PageNumber />;
+  }
+
+  if (tool.id === "image-converter") {
+    return <ImageConverter />;
+  }
+
+  if (tool.id === "pdf-splitter") {
+    return <PDFSplitter />;
   }
 
   return (
