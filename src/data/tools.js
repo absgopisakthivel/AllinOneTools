@@ -60,6 +60,15 @@ export const tools = [
   },
 
   tool(
+    "compare-pdf",
+    "Compare PDF",
+    "pdf",
+    "FileDiff",
+    "Compare two PDF files side by side to highlight added, removed, and modified text.",
+    "live"
+  ),
+
+  tool(
     "image-converter",
     "Image Converter",
     "image",
