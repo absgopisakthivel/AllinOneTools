@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import Message from "@/components/Message";
 import PDFConverter from "@/components/PDFConverter";
 import CompressPDF from "@/components/CompressPDF";
+import ImageConverter from "@/components/ImageConverter";
+import PDFSplitter from "@/components/PDFSplitter";
 import { tools } from "@/data/tools";
 
 const find = async (params) => {
@@ -37,6 +39,14 @@ export default async function ToolPage({ params }) {
 
   if (tool.id === "compress-pdf") {
     return <CompressPDF />;
+  }
+
+  if (tool.id === "image-converter") {
+    return <ImageConverter />;
+  }
+
+  if (tool.id === "pdf-splitter") {
+    return <PDFSplitter />;
   }
 
   return (
