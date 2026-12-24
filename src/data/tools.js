@@ -56,7 +56,8 @@ export const tools = [
     "Image Converter",
     "image",
     "Images",
-    "Convert images between different formats."
+    "Convert PDF, Word, Excel and image files into JPG, PNG and WEBP formats.",
+    "live"
   ),
 
   tool(
@@ -82,6 +83,6 @@ export const tools = [
     "calculator",
     "Percent",
     "Calculate percentages quickly and easily.",
-        "live"
+    "live"
   ),
 ];
