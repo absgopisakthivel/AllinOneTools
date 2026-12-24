@@ -52,6 +52,15 @@ export const tools = [
   },
 
   tool(
+    "pdf-splitter",
+    "PDF Splitter",
+    "pdf",
+    "Scissors",
+    "Split PDF files into individual pages or extract selected page ranges.",
+    "live"
+  ),
+
+  tool(
     "image-converter",
     "Image Converter",
     "image",
@@ -82,6 +91,6 @@ export const tools = [
     "calculator",
     "Percent",
     "Calculate percentages quickly and easily.",
-        "live"
+    "live"
   ),
 ];
