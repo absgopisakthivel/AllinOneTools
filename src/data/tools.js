@@ -1,7 +1,4 @@
 
-// Single source of truth.
-// status: "coming-soon" | "live"
-
 const tool = (
   id,
   name,
@@ -39,7 +36,8 @@ export const tools = [
     "Reduce PDF file size for easier sharing.",
     "live"
   ),
-    tool(
+
+  tool(
     "grayscale-pdf",
     "Grayscale PDF",
     "pdf",
@@ -69,11 +67,29 @@ export const tools = [
   ),
 
   tool(
+    "compare-pdf",
+    "Compare PDF",
+    "pdf",
+    "FileDiff",
+    "Compare two PDF files side by side to highlight added, removed, and modified text.",
+    "live"
+  ),
+
+  tool(
     "image-converter",
     "Image Converter",
     "image",
     "Images",
     "Convert PDF, Word, Excel and image files into JPG, PNG and WEBP formats.",
+    "live"
+  ),
+
+  tool(
+    "edit-pdf",
+    "PDF Editor",
+    "pdf",
+    "FileEdit",
+    "Edit PDF documents by adding text, highlights, drawings, and rotating pages.",
     "live"
   ),
 
