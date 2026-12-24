@@ -39,6 +39,14 @@ export const tools = [
     "Reduce PDF file size for easier sharing.",
     "live"
   ),
+    tool(
+    "grayscale-pdf",
+    "Grayscale PDF",
+    "pdf",
+    "Contrast",
+    "Convert color PDF documents into black and white grayscale PDFs.",
+    "live"
+  ),
 
   {
     ...tool(
