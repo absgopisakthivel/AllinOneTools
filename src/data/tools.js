@@ -60,6 +60,15 @@ export const tools = [
   },
 
   tool(
+    "pdf-splitter",
+    "PDF Splitter",
+    "pdf",
+    "Scissors",
+    "Split PDF files into individual pages or extract selected page ranges.",
+    "live"
+  ),
+
+  tool(
     "image-converter",
     "Image Converter",
     "image",
