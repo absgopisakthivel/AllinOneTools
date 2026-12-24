@@ -101,4 +101,12 @@ export const tools = [
     "Calculate percentages quickly and easily.",
         "live"
   ),
+  tool(
+  "edit-pdf",
+  "PDF Editor",
+  "pdf",
+  "FileEdit",
+  "Edit PDF documents by adding text, highlights, drawings, and rotating pages.",
+  "live"
+),
 ];
