@@ -1,0 +1,660 @@
+
+.editorPage {
+  width: 100%;
+  min-height: 75vh;
+  background: #f2f1f6;
+  color: #34313b;
+}
+
+.uploadScreen {
+  min-height: 75vh;
+  display: grid;
+  place-items: center;
+  padding: 30px 15px;
+  background: #f2f1f6;
+}
+
+.uploadCard {
+  width: min(600px, 100%);
+  min-height: 340px;
+  padding: 40px 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  background: white;
+  border: 2px dashed #d9d3e1;
+  border-radius: 18px;
+}
+
+.uploadIcon {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  background: #fff0e5;
+  color: #a9432a;
+  border-radius: 18px;
+}
+
+.uploadCard h1 {
+  font-size: 30px;
+  color: #30213b;
+}
+
+.uploadCard p {
+  color: #77717f;
+}
+
+.uploadButton {
+  margin-top: 10px;
+  padding: 13px 23px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #f2a45e;
+  color: white;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.editorShell {
+  width: 100%;
+  min-height: 760px;
+  display: flex;
+  flex-direction: column;
+  background: #f2f1f6;
+  color: #34313b;
+}
+
+.topToolbar {
+  min-height: 55px;
+  padding: 7px 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border-bottom: 1px solid #e0dce6;
+  overflow-x: auto;
+}
+
+.modeGroup {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+  background: #efedf2;
+  border-radius: 25px;
+  flex-shrink: 0;
+}
+
+.modeButton,
+.activeMode {
+  min-height: 31px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.modeButton {
+  color: #5f5967;
+}
+
+.activeMode {
+  background: white;
+  color: #a9432a;
+  box-shadow: 0 1px 5px #00000012;
+}
+
+.iconTool {
+  width: 40px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 7px;
+  background: white;
+  color: #625d68;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.iconTool:hover {
+  background: #fff1e7;
+  color: #a9432a;
+}
+
+.toolbarSpacer {
+  flex: 1;
+  min-width: 5px;
+}
+
+.saveTopButton {
+  min-height: 36px;
+  padding: 8px 15px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  border-radius: 8px;
+  background: #f2a45e;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.editorBody {
+  flex: 1;
+  min-height: 700px;
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr) 265px;
+}
+
+.thumbnailSidebar {
+  min-width: 0;
+  padding: 16px 10px;
+  background: white;
+  border-right: 1px solid #dedbe5;
+  overflow-y: auto;
+}
+
+.sidebarHeading {
+  margin: 0 4px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.sidebarHeading span {
+  padding: 3px 7px;
+  background: #f0edf4;
+  border-radius: 50%;
+  font-size: 11px;
+}
+
+.thumbnailList {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.thumbnailItem {
+  width: 120px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: white;
+  color: #5e5966;
+  cursor: pointer;
+}
+
+.thumbnailItem canvas {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+  box-shadow: 0 2px 8px #00000018;
+}
+
+.thumbnailItem > span {
+  font-size: 12px;
+}
+
+.selectedThumbnail {
+  border: 1.5px solid #4195d2;
+  background: #eff8ff;
+}
+
+.documentWorkspace {
+  min-width: 0;
+  min-height: 700px;
+  padding: 24px 15px 75px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: auto;
+  background: #f2f1f6;
+}
+
+/* PDF page and overlay must share exactly the same dimensions */
+
+.pageStage {
+  position: relative;
+  flex-shrink: 0;
+  background: white;
+  box-shadow: 0 3px 14px #00000020;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.pdfPageLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.pdfPageLayer > div,
+.pdfPageLayer .react-pdf__Page {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.pdfPageLayer canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: fill;
+}
+
+.objectLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.movableObject {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 12px;
+  min-height: 12px;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.movableObject:active {
+  cursor: grabbing;
+}
+
+.selectedObject {
+  outline: 2px dashed #2689d8;
+  outline-offset: 2px;
+}
+
+.textObject {
+  width: 100%;
+  height: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: #a9432a;
+  font-family: Arial, sans-serif;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.rectangleShape {
+  width: 100%;
+  height: 100%;
+  border: 2px solid #a9432a;
+  pointer-events: none;
+}
+
+.circleShape {
+  width: 100%;
+  height: 100%;
+  border: 2px solid #a9432a;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.lineShape {
+  width: 100%;
+  height: 3px;
+  background: #a9432a;
+  pointer-events: none;
+}
+
+.highlightShape {
+  width: 100%;
+  height: 100%;
+  background: #ffe66b;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.movableObject img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.moveHandle {
+  position: absolute;
+  top: -19px;
+  right: -2px;
+  width: 20px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  background: #2689d8;
+  color: white;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.bottomControls {
+  position: absolute;
+  z-index: 10;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-height: 44px;
+  padding: 5px 9px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #414149;
+  color: white;
+  border-radius: 8px;
+  box-shadow: 0 3px 12px #00000025;
+  white-space: nowrap;
+}
+
+.bottomControls button {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.bottomControls button:hover:not(:disabled) {
+  background: #666671;
+}
+
+.bottomControls button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.bottomControls input {
+  width: 40px;
+  height: 29px;
+  padding: 3px;
+  border: none;
+  border-radius: 4px;
+  background: #686873;
+  color: white;
+  text-align: center;
+}
+
+.bottomControls span {
+  font-size: 12px;
+}
+
+.propertiesSidebar {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-left: 1px solid #dedbe5;
+}
+
+.propertiesHeading {
+  min-height: 56px;
+  display: grid;
+  place-items: center;
+  border-bottom: 1px solid #dedbe5;
+}
+
+.propertiesHeading h2 {
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.propertiesContent {
+  flex: 1;
+  padding: 16px 14px;
+  overflow-y: auto;
+}
+
+.infoBox {
+  padding: 11px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  border: 1px solid #8bc9e7;
+  border-radius: 8px;
+  background: #e9f7ff;
+  color: #28688b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.infoBox svg {
+  flex-shrink: 0;
+}
+
+.currentPageTitle {
+  margin: 19px 0 14px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid #e3dfe8;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.toolGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.toolGrid button {
+  min-height: 66px;
+  padding: 9px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #e5e1e9;
+  border-radius: 8px;
+  background: white;
+  color: #514b5a;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.toolGrid button:hover {
+  border-color: #e9a36d;
+  background: #fff8f2;
+  color: #a9432a;
+}
+
+.editPanel {
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid #e4e0e8;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.editPanel h3 {
+  margin-bottom: 5px;
+  font-size: 15px;
+  text-transform: capitalize;
+}
+
+.editPanel label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.editPanel textarea,
+.editPanel input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #dcd7e2;
+  border-radius: 7px;
+  background: white;
+  color: #34313b;
+  font: inherit;
+  outline: none;
+}
+
+.editPanel textarea:focus,
+.editPanel input:focus {
+  border-color: #e9a36d;
+}
+
+.deleteButton {
+  min-height: 39px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #e5b7b7;
+  border-radius: 7px;
+  background: #fff3f3;
+  color: #b44343;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.removePdfButton {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #e5b7b7;
+  border-radius: 8px;
+  background: #fff5f5;
+  color: #b44343;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.savePanel {
+  padding: 14px;
+  border-top: 1px solid #dedbe5;
+}
+
+.savePanel button {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: none;
+  border-radius: 9px;
+  background: #f2a45e;
+  color: white;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.savePanel button:disabled,
+.saveTopButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.loadingState {
+  padding: 30px;
+  color: #777;
+  text-align: center;
+}
+
+.messageBar {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 25px);
+  padding: 11px 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #30213b;
+  color: white;
+  border-radius: 8px;
+  box-shadow: 0 3px 15px #0003;
+  font-size: 13px;
+}
+
+.messageBar button {
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 950px) {
+  .editorBody {
+    grid-template-columns: 110px minmax(0, 1fr) 230px;
+  }
+
+  .thumbnailItem {
+    width: 95px;
+  }
+}
+
+@media (max-width: 700px) {
+  .editorBody {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+
+  .propertiesSidebar {
+    grid-column: 1 / -1;
+    border-left: none;
+    border-top: 1px solid #dedbe5;
+  }
+
+  .thumbnailItem {
+    width: 70px;
+  }
+
+  .documentWorkspace {
+    justify-content: flex-start;
+    min-height: 570px;
+    padding: 20px 10px 70px;
+  }
+
+  .topToolbar {
+    gap: 5px;
+    padding: 6px;
+  }
+
+  .iconTool {
+    width: 34px;
+  }
+}
