@@ -67,6 +67,7 @@ export default function GrayscalePDFPage() {
     }
 
     let pdf = null;
+    let loadingTask = null;
 
     try {
       const pdfjsLib = await import("pdfjs-dist");
@@ -76,9 +77,11 @@ export default function GrayscalePDFPage() {
 
       const arrayBuffer = await file.arrayBuffer();
 
-      pdf = await pdfjsLib.getDocument({
+      loadingTask = pdfjsLib.getDocument({
         data: arrayBuffer,
-      }).promise;
+      });
+
+      pdf = await loadingTask.promise;
 
       const outputPdf = await PDFDocument.create();
 
@@ -193,11 +196,17 @@ export default function GrayscalePDFPage() {
         "Conversion failed. Please check your PDF file and try again."
       );
     } finally {
-      if (pdf) {
-        await pdf.loadingTask.destroy().catch(() => {});
+      try {
+        if (loadingTask && typeof loadingTask.destroy === "function") {
+          await loadingTask.destroy();
+        } else if (pdf && typeof pdf.cleanup === "function") {
+          await pdf.cleanup();
+        }
+      } catch (cleanupError) {
+        console.warn("PDF cleanup warning:", cleanupError);
+      } finally {
+        setLoading(false);
       }
-
-      setLoading(false);
     }
   };
 
@@ -395,6 +404,18 @@ export default function GrayscalePDFPage() {
               <p>
                 Your grayscale PDF is ready to download.
               </p>
+
+              <div className="pdf-preview-section">
+                <h3>Grayscale PDF Preview</h3>
+                <p>Preview your converted PDF before downloading.</p>
+                <div className="pdf-preview-container">
+                  <iframe
+                    src={`${downloadUrl}#toolbar=1&navpanes=0`}
+                    title="Grayscale PDF Preview"
+                    className="pdf-preview-frame"
+                  />
+                </div>
+              </div>
 
               <button
                 type="button"
@@ -740,6 +761,40 @@ export default function GrayscalePDFPage() {
           opacity: 0.75;
         }
 
+        .pdf-preview-section {
+          margin-top: 30px;
+          margin-bottom: 24px;
+          text-align: left;
+        }
+
+        .pdf-preview-section h3 {
+          margin: 0 0 10px;
+          font-size: 20px;
+          font-weight: 600;
+        }
+
+        .pdf-preview-section p {
+          margin: 0 0 18px;
+          font-size: 14px;
+          line-height: 1.6;
+          opacity: 0.75;
+        }
+
+        .pdf-preview-container {
+          width: 100%;
+          overflow: hidden;
+          border: 1px solid rgba(128, 128, 128, 0.3);
+          border-radius: 12px;
+          background: #f1f5f9;
+        }
+
+        .pdf-preview-frame {
+          display: block;
+          width: 100%;
+          height: 600px;
+          border: none;
+        }
+
         .secondary-button {
           display: inline-flex;
           align-items: center;
@@ -892,6 +947,10 @@ export default function GrayscalePDFPage() {
 
           .selected-file {
             padding: 13px;
+          }
+
+          .pdf-preview-frame {
+            height: 450px;
           }
         }
 
